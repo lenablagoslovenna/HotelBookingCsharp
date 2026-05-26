@@ -1,0 +1,160 @@
+<Window x:Class="HotelBooking.MyBookingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Мои брони"
+        Height="620" Width="480"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#ECECEC"
+        WindowStyle="None"
+        AllowsTransparency="True">
+
+    <Window.Resources>
+        <Style x:Key="BookingCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="16"/>
+            <Setter Property="Margin" Value="16,0,16,14"/>
+            <Setter Property="BorderBrush" Value="#D8E4F0"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+        </Style>
+    </Window.Resources>
+
+    <!-- Внешняя рамка окна -->
+    <Border CornerRadius="12" Background="#ECECEC" ClipToBounds="True"
+            BorderBrush="#B8C8D8" BorderThickness="1.5">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="52"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="60"/>
+            </Grid.RowDefinitions>
+
+            <!-- Заголовок -->
+            <Border Grid.Row="0" Background="#E3E3E3"
+                    BorderBrush="#C8C8C8" BorderThickness="0,0,0,1">
+                <Grid>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="14,0">
+                        <Ellipse Width="13" Height="13" Fill="#FF5F57" Margin="0,0,8,0"/>
+                        <Ellipse Width="13" Height="13" Fill="#FEBC2E" Margin="0,0,8,0"/>
+                        <Ellipse Width="13" Height="13" Fill="#28C840"/>
+                    </StackPanel>
+                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center"
+                               Text="Мои брони" FontSize="13" FontWeight="SemiBold"
+                               Foreground="#333333"/>
+                </Grid>
+            </Border>
+
+            <!-- Список карточек -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled"
+                          Padding="0,14,0,0">
+                <ItemsControl x:Name="BookingsGrid">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource BookingCardStyle}">
+                                <Border.Effect>
+                                    <DropShadowEffect Color="#000000" Opacity="0.06"
+                                                      BlurRadius="10" ShadowDepth="2" Direction="270"/>
+                                </Border.Effect>
+                                <Grid Height="120">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="130"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Фото отеля -->
+                                    <Border Grid.Column="0" CornerRadius="14,0,0,14" ClipToBounds="True">
+                                        <Image Source="{Binding ImagePath}"
+                                               Stretch="UniformToFill">
+                                            <Image.Style>
+                                                <Style TargetType="Image">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding ImagePath}" Value="{x:Null}">
+                                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Image.Style>
+                                        </Image>
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                <GradientStop Color="#B0BEC5" Offset="0"/>
+                                                <GradientStop Color="#90A4AE" Offset="1"/>
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                    </Border>
+
+                                    <!-- Информация -->
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center"
+                                                Margin="14,12,14,12">
+
+                                        <TextBlock Text="{Binding HotelName}"
+                                                   FontSize="15" FontWeight="Bold"
+                                                   Foreground="#1A1A1A"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   Margin="0,0,0,6"/>
+
+                                        <TextBlock Text="{Binding RoomType}"
+                                                   FontSize="12" Foreground="#555555"
+                                                   Margin="0,0,0,2"/>
+
+                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                            <TextBlock FontSize="12" FontWeight="SemiBold"
+                                                       Foreground="#444444">
+                                                <Run Text="{Binding Nights}"/>
+                                                <Run Text=" ночи "/>
+                                            </TextBlock>
+                                            <TextBlock FontSize="12" Foreground="#888888">
+                                                <Run Text="{Binding CheckIn}"/>
+                                                <Run Text="-"/>
+                                                <Run Text="{Binding CheckOut}"/>
+                                            </TextBlock>
+                                        </StackPanel>
+
+                                        <TextBlock Text="{Binding Summa}"
+                                                   FontSize="14" FontWeight="Bold"
+                                                   Foreground="#7B1040"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <!-- Кнопка Back -->
+            <Border Grid.Row="2" Background="#ECECEC"
+                    BorderBrush="#D0D0D0" BorderThickness="0,1,0,0">
+                <Button Content="Back"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        Margin="16,0,0,0"
+                        Width="80" Height="32"
+                        Cursor="Hand"
+                        Click="BtnClose_Click">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Bg" Background="White" CornerRadius="20"
+                                    BorderBrush="#C0C0C0" BorderThickness="1">
+                                <ContentPresenter HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Bg" Property="Background" Value="#E8E8E8"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="FontSize" Value="13"/>
+                            <Setter Property="Foreground" Value="#333333"/>
+                        </Style>
+                    </Button.Style>
+                </Button>
+            </Border>
+
+        </Grid>
+    </Border>
+</Window>

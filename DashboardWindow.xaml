@@ -1,0 +1,396 @@
+<Window x:Class="HotelBooking.DashboardWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Dashboard — Учёт бронирования"
+        Height="700" Width="1150"
+        WindowStartupLocation="CenterScreen"
+        Background="#ECECEC">
+
+    <Window.Resources>
+
+        <Style x:Key="KpiCard" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="18,14"/>
+            <Setter Property="Margin" Value="6"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style x:Key="SectionCard" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="18,14"/>
+            <Setter Property="Margin" Value="6"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style x:Key="KpiValue" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="30"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#1C2B4A"/>
+            <Setter Property="Margin" Value="0,6,0,0"/>
+        </Style>
+
+        <Style x:Key="KpiLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="#888888"/>
+            <Setter Property="Margin" Value="0,3,0,0"/>
+        </Style>
+
+        <Style x:Key="SectionTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#444444"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+        </Style>
+
+        <Style x:Key="KpiAccentBar" TargetType="Border">
+            <Setter Property="Width" Value="4"/>
+            <Setter Property="CornerRadius" Value="2"/>
+            <Setter Property="Margin" Value="0,0,12,0"/>
+        </Style>
+
+        <Style x:Key="CloseBtn" TargetType="Button">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#333333"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Width" Value="100"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="7"
+                                BorderBrush="#C8C8C8"
+                                BorderThickness="1">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#EBEBEB"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#D8D8D8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="RowBackground" Value="White"/>
+            <Setter Property="AlternatingRowBackground" Value="#FAFAFA"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#F0F0F0"/>
+            <Setter Property="ColumnHeaderHeight" Value="30"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="RowHeight" Value="28"/>
+        </Style>
+
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#F5F5F5"/>
+            <Setter Property="Foreground" Value="#555555"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Padding" Value="8,0"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="52"/>
+            <!-- Title bar -->
+            <RowDefinition Height="52"/>
+            <!-- Toolbar -->
+            <RowDefinition Height="*"/>
+            <!-- Content -->
+            <RowDefinition Height="28"/>
+            <!-- Status bar -->
+        </Grid.RowDefinitions>
+
+        <!-- Title bar (macOS style) -->
+        <Border Grid.Row="0" Background="#E8E8E8" BorderBrush="#C0C0C0" BorderThickness="0,0,0,1">
+            <Grid>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="14,0">
+                    <Ellipse Width="13" Height="13" Fill="#FF5F57" Margin="0,0,8,0"/>
+                    <Ellipse Width="13" Height="13" Fill="#FEBC2E" Margin="0,0,8,0"/>
+                    <Ellipse Width="13" Height="13" Fill="#28C840"/>
+                </StackPanel>
+                <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center"
+                           Text="Dashboard — Учёт бронирования"
+                           FontSize="13" FontWeight="Medium" Foreground="#444444"/>
+            </Grid>
+        </Border>
+
+        <!-- Toolbar -->
+        <Border Grid.Row="1" Background="#F5F5F5" BorderBrush="#D0D0D0" BorderThickness="0,0,0,1">
+            <Grid Margin="16,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Dashboard"
+                               FontSize="15" FontWeight="SemiBold" Foreground="#222222"/>
+                    <TextBlock x:Name="TxtSubtitle"
+                               Text="Загрузка данных..."
+                               FontSize="11" Foreground="#888888" Margin="0,1,0,0"/>
+                </StackPanel>
+
+                <Button Grid.Column="1" Content="Закрыть"
+                        Style="{StaticResource CloseBtn}"
+                        VerticalAlignment="Center"
+                        Click="BtnClose_Click"/>
+            </Grid>
+        </Border>
+
+        <!-- Main content -->
+        <ScrollViewer Grid.Row="2"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled"
+                      Background="#ECECEC">
+            <StackPanel Margin="10,10,10,10">
+
+                <!-- KPI Row 1 -->
+                <UniformGrid Columns="4" Margin="0,0,0,0">
+
+                    <Border Style="{StaticResource KpiCard}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource KpiAccentBar}" Background="#3D5A80" VerticalAlignment="Stretch"/>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="Всего гостей" Style="{StaticResource KpiLabel}"/>
+                                <TextBlock x:Name="TxtTotalGuests" Text="—" Style="{StaticResource KpiValue}"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <Border Style="{StaticResource KpiCard}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource KpiAccentBar}" Background="#28C840" VerticalAlignment="Stretch"/>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="Отелей в базе" Style="{StaticResource KpiLabel}"/>
+                                <TextBlock x:Name="TxtTotalHotels" Text="—" Style="{StaticResource KpiValue}" Foreground="#1A7A34"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <Border Style="{StaticResource KpiCard}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource KpiAccentBar}" Background="#FEBC2E" VerticalAlignment="Stretch"/>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="Всего броней" Style="{StaticResource KpiLabel}"/>
+                                <TextBlock x:Name="TxtTotalBookings" Text="—" Style="{StaticResource KpiValue}" Foreground="#856404"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <Border Style="{StaticResource KpiCard}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource KpiAccentBar}" Background="#7B1040" VerticalAlignment="Stretch"/>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="Общая выручка (MDL)" Style="{StaticResource KpiLabel}"/>
+                                <TextBlock x:Name="TxtTotalRevenue" Text="—" Style="{StaticResource KpiValue}" Foreground="#7B1040"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                </UniformGrid>
+
+                <!-- KPI Row 2 -->
+                <UniformGrid Columns="4" Margin="0,0,0,4">
+
+                    <Border Style="{StaticResource KpiCard}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource KpiAccentBar}" Background="#3D5A80" VerticalAlignment="Stretch"/>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="Средняя сумма брони" Style="{StaticResource KpiLabel}"/>
+                                <TextBlock x:Name="TxtAvgBooking" Text="—" Style="{StaticResource KpiValue}" FontSize="24" Foreground="#3D5A80"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <Border Style="{StaticResource KpiCard}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource KpiAccentBar}" Background="#FEBC2E" VerticalAlignment="Stretch"/>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="Средний рейтинг отелей" Style="{StaticResource KpiLabel}"/>
+                                <TextBlock x:Name="TxtAvgRating" Text="—" Style="{StaticResource KpiValue}" FontSize="24" Foreground="#856404"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <Border Style="{StaticResource KpiCard}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource KpiAccentBar}" Background="#28C840" VerticalAlignment="Stretch"/>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="Броней за этот месяц" Style="{StaticResource KpiLabel}"/>
+                                <TextBlock x:Name="TxtMonthBookings" Text="—" Style="{StaticResource KpiValue}" FontSize="24" Foreground="#1A7A34"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <Border Style="{StaticResource KpiCard}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Style="{StaticResource KpiAccentBar}" Background="#6A1B9A" VerticalAlignment="Stretch"/>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="Средняя длительность (ночей)" Style="{StaticResource KpiLabel}"/>
+                                <TextBlock x:Name="TxtAvgNights" Text="—" Style="{StaticResource KpiValue}" FontSize="24" Foreground="#6A1B9A"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                </UniformGrid>
+
+                <!-- Charts Row -->
+                <Grid Margin="0,0,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Bar chart — выручка по отелям -->
+                    <Border Grid.Column="0" Style="{StaticResource SectionCard}">
+                        <StackPanel>
+                            <TextBlock Text="Выручка по отелям" Style="{StaticResource SectionTitle}"/>
+                            <!-- Canvas рисуется из code-behind: DrawBarChart(CanvasBar, data) -->
+                            <Canvas x:Name="CanvasBarChart" Height="160" Background="Transparent"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Donut chart — типы номеров -->
+                    <Border Grid.Column="1" Style="{StaticResource SectionCard}">
+                        <StackPanel>
+                            <TextBlock Text="Типы номеров" Style="{StaticResource SectionTitle}"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <!-- Canvas рисуется из code-behind: DrawDonutChart(CanvasDonut, data) -->
+                                <Canvas x:Name="CanvasDonutChart" Width="160" Height="160" Background="Transparent"/>
+                                <!-- Легенда -->
+                                <StackPanel x:Name="DonutLegend" Grid.Column="1"
+                                            VerticalAlignment="Center" Margin="14,0,0,0"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Tables Row -->
+                <Grid Margin="0,0,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Топ-5 отелей -->
+                    <Border Grid.Column="0" Style="{StaticResource SectionCard}">
+                        <StackPanel>
+                            <TextBlock Text="Топ-5 отелей по выручке" Style="{StaticResource SectionTitle}"/>
+                            <DataGrid x:Name="GridTopHotels"
+                                      AutoGenerateColumns="False"
+                                      IsReadOnly="True" CanUserAddRows="False"
+                                      CanUserResizeRows="False" HeadersVisibility="Column"
+                                      MaxHeight="180">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Отель"   Binding="{Binding Отель}"   Width="*"/>
+                                    <DataGridTextColumn Header="Выручка" Binding="{Binding Выручка}" Width="85"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Типы номеров (таблица) -->
+                    <Border Grid.Column="1" Style="{StaticResource SectionCard}">
+                        <StackPanel>
+                            <TextBlock Text="Распределение по типам" Style="{StaticResource SectionTitle}"/>
+                            <DataGrid x:Name="GridRoomTypes"
+                                      AutoGenerateColumns="False"
+                                      IsReadOnly="True" CanUserAddRows="False"
+                                      CanUserResizeRows="False" HeadersVisibility="Column"
+                                      MaxHeight="180">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Тип"    Binding="{Binding Тип}"     Width="*"/>
+                                    <DataGridTextColumn Header="Броней" Binding="{Binding Броней}"  Width="65"/>
+                                    <DataGridTextColumn Header="%"      Binding="{Binding Процент}" Width="50"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Последние брони -->
+                    <Border Grid.Column="2" Style="{StaticResource SectionCard}">
+                        <StackPanel>
+                            <TextBlock Text="Последние брони" Style="{StaticResource SectionTitle}"/>
+                            <DataGrid x:Name="GridRecentBookings"
+                                      AutoGenerateColumns="False"
+                                      IsReadOnly="True" CanUserAddRows="False"
+                                      CanUserResizeRows="False" HeadersVisibility="Column"
+                                      MaxHeight="180">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Гость"  Binding="{Binding Гость}"  Width="*"/>
+                                    <DataGridTextColumn Header="Отель"  Binding="{Binding Отель}"  Width="*"/>
+                                    <DataGridTextColumn Header="Сумма"  Binding="{Binding Сумма}"  Width="70"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Status bar -->
+        <Border Grid.Row="3" Background="#D8D8D8" BorderBrush="#C0C0C0" BorderThickness="0,1,0,0" Padding="16,0">
+            <TextBlock x:Name="TxtStatus"
+                       Text="Данные загружены"
+                       FontSize="11" Foreground="#666666"
+                       VerticalAlignment="Center"/>
+        </Border>
+
+    </Grid>
+</Window>

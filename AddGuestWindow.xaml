@@ -1,0 +1,82 @@
+<Window x:Class="HotelBooking.AddGuestWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Добавить гостя"
+        Height="520" Width="440"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#ECECEC">
+
+    <Window.Resources>
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#3D5A80"/>
+            <Setter Property="Margin" Value="0,8,0,3"/>
+        </Style>
+        <Style x:Key="FieldBox" TargetType="TextBox">
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="8,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="BorderBrush" Value="#B0C4D8"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="White"/>
+        </Style>
+        <Style x:Key="SaveBtn" TargetType="Button">
+            <Setter Property="Background" Value="#7B1040"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#9B1550"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="30,20,30,20">
+            <TextBlock Text="Новый гость" FontSize="18" FontWeight="Bold" Foreground="#7B1040" Margin="0,0,0,15"/>
+
+            <TextBlock Text="Имя" Style="{StaticResource FieldLabel}"/>
+            <TextBox x:Name="TxtFirstName" Style="{StaticResource FieldBox}" PreviewTextInput="LettersOnly_PreviewTextInput"/>
+
+            <TextBlock Text="Фамилия" Style="{StaticResource FieldLabel}"/>
+            <TextBox x:Name="TxtLastName" Style="{StaticResource FieldBox}" PreviewTextInput="LettersOnly_PreviewTextInput"/>
+
+            <TextBlock Text="IDNP" Style="{StaticResource FieldLabel}"/>
+            <TextBox x:Name="TxtIDNP" Style="{StaticResource FieldBox}" PreviewTextInput="DigitsOnly_PreviewTextInput" MaxLength="13"/>
+
+            <TextBlock Text="Email" Style="{StaticResource FieldLabel}"/>
+            <TextBox x:Name="TxtEmail" Style="{StaticResource FieldBox}"/>
+
+            <TextBlock Text="Телефон" Style="{StaticResource FieldLabel}"/>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="160"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <ComboBox x:Name="CmbCountry" Grid.Column="0" Height="34" FontSize="13"
+                      SelectionChanged="CmbCountry_SelectionChanged"/>
+                <TextBox x:Name="TxtPhone" Grid.Column="2" Style="{StaticResource FieldBox}"
+                     PreviewTextInput="PhoneDigits_PreviewTextInput"/>
+            </Grid>
+
+            <Button Content="Сохранить" Style="{StaticResource SaveBtn}" Margin="0,20,0,10" Click="BtnSave_Click"/>
+        </StackPanel>
+    </ScrollViewer>
+</Window>
